@@ -9,8 +9,17 @@
           <div style="margin: 5px">Lab Appointment System</div>
         </div>
         <div style="display: flex; align-items: center">
-          <img src="@/assets/imgs/logo.png" alt="" style="width: 30px; border-radius: 50%" />
-          <div style="margin-left: 3px">Admin</div>
+          <el-dropdown>
+            <div style="cursor: pointer">
+              <img src="@/assets/imgs/logo.png" alt="" style="width: 30px; border-radius: 50%" />
+              <div style="margin-left: 3px">Admin</div>
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item @click="logout">Log out</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </div>
       </el-header>
       <el-container>
@@ -43,5 +52,10 @@
 </template>
 
 <script setup>
+import router from '@/router'
 import { Document, Menu as IconMenu, Location, Setting, User } from '@element-plus/icons-vue'
+
+const logout = () => {
+  router.push('/login')
+}
 </script>
