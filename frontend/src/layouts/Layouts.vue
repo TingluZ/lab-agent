@@ -16,7 +16,7 @@
             </div>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item @click="logout">Log out</el-dropdown-item>
+                <el-dropdown-item @click="handlelogout">Log out</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -53,9 +53,11 @@
 
 <script setup>
 import router from '@/router'
+import { logout } from '@/utils/auth'
 import { Document, Menu as IconMenu, Location, Setting, User } from '@element-plus/icons-vue'
 
-const logout = () => {
+const handlelogout = () => {
+  logout()
   router.push('/login')
 }
 </script>

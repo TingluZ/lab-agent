@@ -1,3 +1,4 @@
+import { getToken } from '@/utils/auth'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -16,6 +17,16 @@ const router = createRouter({
     { path: '/login', name: 'Login', component: () => import('@/views/Login.vue') },
     { path: '/register', name: 'Register', component: () => import('@/views/Register.vue') }
   ]
+})
+
+//route guard
+router.beforeEach((to, from) => {
+  const token = getToken()
+  if (to.path === '/login' || to.path == '/register') {
+    return true
+  } else {
+    return token ? true : '/login'
+  }
 })
 
 export default router

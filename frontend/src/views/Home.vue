@@ -1,5 +1,9 @@
 <template>
-  <div>System Homepage</div>
+  <div>Welcome: {{ userInfo?.name }}</div>
 </template>
 
-<script setup></script>
+<script setup>
+import { useUser } from '@/utils/user'
+
+const { userInfo } = useUser()
+</script>
