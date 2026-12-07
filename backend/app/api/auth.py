@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends
-from app.schemas.auth import LoginRequest
+from app.common.exceptions import BusinessException
+from app.common.response import Response
+from app.schemas.auth import LoginRequest, LoginResponse
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.user import User
@@ -17,18 +19,17 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
 
     # check if username and password are correct
     if not user or not verify_password(data.password, user.password):
-        return {"code": 400, "message": "User name or Password is incorrect."}
+        raise BusinessException(message="User name or Password is incorrect.")
     # verify the status of the account
     if user.status != 1:
-        return {"code": 403, "message": "Account has been deactivated!"}
+        raise BusinessException(message="Account has been deactivated!")
     # create token
     token = create_access_token(user_id=user.id)
     # return message
-    return {
-        "code": 200,
-        "message": "Success",
-        "data": {"token": token, "user": UserResponse.model_validate(user)},
-    }
+    return Response.success(
+        message="Login success",
+        data=LoginResponse(token=token, user=UserResponse.model_validate(user)),
+    )
 
 
 # test http://127.0.0.1:8000/docs

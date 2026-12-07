@@ -18,7 +18,7 @@ def get_current_user(
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Login has expire, please login again.",
+            detail="Invalid or expired login, please log in again.",
         )
 
     user_id = payload.get("user_id")
