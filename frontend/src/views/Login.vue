@@ -5,8 +5,8 @@
       <div style="margin-top: 5px; margin-bottom: 30px">
         Intelligent Appointment System based on AI Agent
       </div>
-      <el-form :model="form" label-width="auto" style="max-width: 600px">
-        <el-form-item>
+      <el-form ref="formRef" :rules="rules" :model="form" label-width="0px" style="width: 100%">
+        <el-form-item prop="username">
           <el-input
             size="large"
             v-model="form.username"
@@ -14,7 +14,7 @@
             :prefix-icon="User"
           />
         </el-form-item>
-        <el-form-item>
+        <el-form-item prop="password">
           <el-input
             type="password"
             size="large"
@@ -35,7 +35,9 @@
           >
           <div style="text-align: right; margin-top: 20px">
             No account? Please
-            <a style="color: var(--el-color-primary)" href="/register">register</a>
+            <router-link style="color: var(--el-color-primary)" to="/register"
+              >register
+            </router-link>
           </div>
         </div>
       </el-form>
@@ -70,6 +72,8 @@ import { useUser } from '@/utils/user'
 
 const { saveLoginData } = useUser()
 
+const formRef = ref()
+
 const form = reactive({
   username: '',
   password: ''
@@ -77,14 +81,25 @@ const form = reactive({
 
 const loadingValue = ref(false)
 
+const rules = {
+  username: [{ required: true, message: 'Please input username', trigger: 'blur' }],
+  password: [{ required: true, message: 'Please input password', trigger: 'blur' }]
+}
+
 const login = async () => {
+  const valid = await formRef.value.validate().catch(() => false)
+  if (!valid) return
+
   loadingValue.value = true
-  const res = await loginApi(form)
-  loadingValue.value = false
-  if (res.code === 200) {
-    saveLoginData(res.data)
-    ElMessage.success('Login successfully')
-    router.push('/manager/home')
+  try {
+    const res = await loginApi(form)
+    if (res.code === 200) {
+      saveLoginData(res.data)
+      ElMessage.success('Login successfully')
+      await router.push('/manager/home')
+    }
+  } finally {
+    loadingValue.value = false
   }
 }
 </script>
