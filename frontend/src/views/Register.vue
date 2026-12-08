@@ -79,7 +79,7 @@ import router from '@/router'
 const form = reactive({
   username: '',
   password: '',
-  confirmpassword: ''
+  confirmPassword: ''
 })
 
 const loadingValue = ref(false)
