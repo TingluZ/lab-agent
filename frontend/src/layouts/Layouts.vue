@@ -9,15 +9,16 @@
           <div style="margin: 5px">Lab Appointment System</div>
         </div>
         <div style="display: flex; align-items: center">
-          <el-dropdown>
+          <el-dropdown @command="handleCommand">
             <div style="cursor: pointer">
               <img :src="userInfo?.avatar" alt="" style="width: 30px; border-radius: 50%" />
-              <div style="margin-left: 3px">{{ userInfo.name }}</div>
+              <div style="margin-left: 3px">{{ userInfo?.name }}</div>
             </div>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item @click="goPerson">User Info</el-dropdown-item>
-                <el-dropdown-item @click="handlelogout">Log out</el-dropdown-item>
+                <el-dropdown-item command="profile">User Info</el-dropdown-item>
+                <el-dropdown-item command="password">Change password</el-dropdown-item>
+                <el-dropdown-item divided command="logout">Log out</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -57,14 +58,17 @@ import router from '@/router'
 import { logout } from '@/utils/auth'
 import { useUser } from '@/utils/user'
 import { Document, Menu as IconMenu, Location, Setting, User } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
 
 const { userInfo } = useUser()
-const handlelogout = () => {
-  logout()
-  router.push('/login')
-}
 
-const goPerson = () => {
-  router.push('/manager/profile')
+const handleCommand = (command) => {
+  if (command === 'profile') {
+    router.push('/manager/profile')
+  } else if (command === 'logout') {
+    router.push('/login')
+  } else if (command === 'password') {
+    router.push('/manager/password')
+  }
 }
 </script>

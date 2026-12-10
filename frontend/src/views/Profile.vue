@@ -21,7 +21,6 @@
             :http-request="handleFileUpload"
             :show-file-list="false"
             accept="image/jpeg, image/jpg, image/gif, image/webp, image/png"
-            :on-success="handleAvatarSuccess"
             :before-upload="beforeAvatarUpload"
           >
             <img v-if="form.avatar" :src="form.avatar" class="avatar" />
@@ -31,16 +30,16 @@
         <el-form-item label="User Name">
           <el-input disabled v-model="form.username" placeholder="Please input user name" />
         </el-form-item>
-        <el-form-item label="Name">
+        <el-form-item label="Name" prop="name">
           <el-input v-model="form.name" placeholder="Please input user name" />
         </el-form-item>
         <el-form-item label="Role">
           <el-input disabled v-model="form.role" />
         </el-form-item>
-        <el-form-item label="Email">
+        <el-form-item label="Email" prop="email">
           <el-input v-model="form.email" />
         </el-form-item>
-        <el-form-item label="Phone">
+        <el-form-item label="Phone" prop="phone">
           <el-input v-model="form.phone" />
         </el-form-item>
         <el-form-item>

@@ -2,14 +2,14 @@ import request from '@/utils/request'
 
 export function getUserInfo(data) {
   return request({
-    url: '/api/user/info',
+    url: '/api/user/me',
     method: 'get'
   })
 }
 
-export function updateUserInfo(data) {
+export function updatePassword(data) {
   return request({
-    url: '/api/user/update',
+    url: '/api/user/password',
     method: 'put',
     data
   })
