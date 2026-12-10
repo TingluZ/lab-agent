@@ -14,3 +14,11 @@ export function updatePassword(data) {
     data
   })
 }
+
+export function getUserPageList(params) {
+  return request({
+    url: '/api/user/list',
+    method: 'get',
+    params
+  })
+}
