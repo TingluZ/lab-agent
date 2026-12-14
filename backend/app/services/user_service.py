@@ -14,7 +14,9 @@ def get_user_info(user: User) -> UserResponse:
 
 def update_user_info(db: Session, user: User, data: UserUpdateRequest):
 
-    user_dict = data.model_dump(exclude_none=True)  # pydantic object to dict
+    user_dict = data.model_dump(
+        exclude_none=True, exclude={"role", "status"}
+    )  # pydantic object to dict
     for field, value in user_dict.items():
         setattr(user, field, value)
 
