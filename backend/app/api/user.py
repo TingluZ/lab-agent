@@ -3,7 +3,12 @@ from sqlalchemy.orm import Session
 from app.common.response import Response
 from app.dependencies.auth import get_current_admin, get_current_user
 from app.models.user import User
-from app.schemas.user import UserResponse, UserUpdateRequest, PasswordUpdateRequest
+from app.schemas.user import (
+    UserCreateRequest,
+    UserResponse,
+    UserUpdateRequest,
+    PasswordUpdateRequest,
+)
 from app.services import user_service
 from app.database import get_db
 
@@ -47,3 +52,34 @@ def get_user_list(
 ):
     res = user_service.get_user_page_list(db, page, page_size, keywords)
     return Response.success(data=res)
+
+
+@router.post("")
+def create_user(
+    data: UserCreateRequest,
+    current_user: User = Depends(get_current_admin),  # only admin can create user
+    db: Session = Depends(get_db),
+):
+    res = user_service.create_user(db, data)
+    return Response.success(data=res)
+
+
+@router.put("/{user_id}")
+def update_user(
+    user_id: int,
+    data: UserUpdateRequest,
+    current_user: User = Depends(get_current_admin),  # only admin can update user
+    db: Session = Depends(get_db),
+):
+    res = user_service.update_user(db, user_id, data)
+    return Response.success(data=res)
+
+
+@router.delete("/{user_id}")
+def delete_user(
+    user_id: int,
+    current_user: User = Depends(get_current_admin),  # only admin can delete user
+    db: Session = Depends(get_db),
+):
+    res = user_service.delete_user(db, user_id, current_user)
+    return Response.success()

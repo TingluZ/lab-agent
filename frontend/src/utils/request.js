@@ -38,7 +38,7 @@ service.interceptors.response.use(
   (err) => {
     if (err.response) {
       const httpCode = err.response.status
-      if (data.code === 401) {
+      if (httpCode === 401) {
         ElMessage.error('Login session has expired. Please log in again.')
         logout()
         router.push('/login')
