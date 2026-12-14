@@ -87,7 +87,7 @@ def update_user(db: Session, user_id: int, data: UserUpdateRequest):
 
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
-        raise BusinessException(message="User does not exists.")
+        raise BusinessException(message="User does not exist.")
 
     payload = data.model_dump(exclude_none=True)
     for filed, value in payload.items():

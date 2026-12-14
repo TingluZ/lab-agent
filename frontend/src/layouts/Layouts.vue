@@ -39,7 +39,7 @@
               <el-icon><Setting /></el-icon>
               <span>Equipment Management</span>
             </el-menu-item>
-            <el-menu-item index="/manager/user" v-if="userInfo?.role === admin">
+            <el-menu-item index="/manager/user" v-if="userInfo?.role === 'admin'">
               <el-icon><User /></el-icon>
               <span>User Management</span>
             </el-menu-item>
