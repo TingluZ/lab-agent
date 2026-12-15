@@ -31,7 +31,7 @@
               <el-icon><icon-menu /></el-icon>
               <span>Home</span>
             </el-menu-item>
-            <el-menu-item index="/manager/lab">
+            <el-menu-item index="/manager/lab" v-if="userInfo?.role === 'admin'">
               <el-icon><House /></el-icon>
               <span>Lab Management</span>
             </el-menu-item>
