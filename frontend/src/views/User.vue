@@ -68,7 +68,12 @@
         />
       </div>
     </el-card>
-    <el-dialog v-model="dialogVisible" :title="form.id ? 'Edit' : 'Add'" width="800">
+    <el-dialog
+      destroy-on-close
+      v-model="dialogVisible"
+      :title="form.id ? 'Edit' : 'Add'"
+      width="800"
+    >
       <el-form
         ref="formRef"
         :rules="rules"
@@ -84,12 +89,12 @@
             placeholer="Please input user name"
           />
         </el-form-item>
-        <el-form-item label="Password" prop="password">
+        <el-form-item v-if="!form.id" label="Password" prop="password">
           <el-input
             type="password"
             show-password
             v-model="form.password"
-            placeholer="Please input password"
+            placeholder="Please input password"
           />
         </el-form-item>
         <el-form-item label="Name" prop="name">
@@ -115,7 +120,7 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button>Cancel</el-button>
+        <el-button @click="dialogVisible = false">Cancel</el-button>
         <el-button type="primary" :loading="formLoading" @click="handleSave">Confirm</el-button>
       </template>
     </el-dialog>
@@ -141,6 +146,7 @@ const formRef = ref()
 const form = reactive({
   username: '',
   name: '',
+  password: '',
   role: 'student',
   email: '',
   phone: '',
@@ -168,6 +174,7 @@ const resetForm = () => {
     id: null,
     username: '',
     name: '',
+    password: '',
     role: 'student',
     email: '',
     phone: '',

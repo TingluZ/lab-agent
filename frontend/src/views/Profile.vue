@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-import { getUserInfo, updateUserInfo } from '@/api/user'
+import { getUserInfoApi as getUserInfo, updateUserInfoApi as updateUserInfo } from '@/api/user'
 import { uploadFileApi } from '@/api/file'
 import { ref, reactive, onMounted } from 'vue'
 import { useUser } from '@/utils/user'
