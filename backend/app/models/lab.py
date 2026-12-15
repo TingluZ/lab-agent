@@ -7,13 +7,21 @@ class Lab(Base):
     __tablename__ = "labs"
     __table_args__ = {"comment": "Lab Information"}
 
-    name: Mapped[str] = mapped_column(String(50), comment="Name", nullable=False)
-    description: Mapped[str] = mapped_column(String(500), comment="Description")
-    img: Mapped[str] = mapped_column(String(100), comment="Cover")
-    location: Mapped[str] = mapped_column(String(100), comment="Location")
+    name: Mapped[str] = mapped_column(String(50), comment="Name")
+    description: Mapped[str] = mapped_column(
+        String(500), comment="Description", nullable=True
+    )
+    img: Mapped[str] = mapped_column(String(100), comment="Cover", nullable=True)
+    location: Mapped[str] = mapped_column(
+        String(100), comment="Location", nullable=True
+    )
     capacity: Mapped[int] = mapped_column(Integer, comment="Capacity", default=0)
-    open_time: Mapped[str] = mapped_column(String(20), comment="Open time")
-    close_time: Mapped[str] = mapped_column(String(20), comment="Close time")
-    status: Mapped[str] = mapped_column(
+    open_time: Mapped[str] = mapped_column(
+        String(20), comment="Open time", nullable=True
+    )
+    close_time: Mapped[str] = mapped_column(
+        String(20), comment="Close time", nullable=True
+    )
+    status: Mapped[int] = mapped_column(
         Integer, comment="Status, 0-Closed, 1-Open", default=1
     )
