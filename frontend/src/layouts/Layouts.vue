@@ -35,7 +35,7 @@
               <el-icon><House /></el-icon>
               <span>Lab Management</span>
             </el-menu-item>
-            <el-menu-item index="/manager/equ">
+            <el-menu-item index="/manager/equipment">
               <el-icon><Setting /></el-icon>
               <span>Equipment Management</span>
             </el-menu-item>
