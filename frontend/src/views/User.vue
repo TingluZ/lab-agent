@@ -86,7 +86,7 @@
           <el-input
             :disabled="!!form.id"
             v-model="form.username"
-            placeholer="Please input user name"
+            placeholder="Please input user name"
           />
         </el-form-item>
         <el-form-item v-if="!form.id" label="Password" prop="password">
@@ -98,7 +98,7 @@
           />
         </el-form-item>
         <el-form-item label="Name" prop="name">
-          <el-input v-model="form.name" placeholer="Please input name" />
+          <el-input v-model="form.name" placeholder="Please input name" />
         </el-form-item>
         <el-form-item label="Role" prop="role">
           <el-select v-model="form.role">
@@ -107,10 +107,10 @@
           </el-select>
         </el-form-item>
         <el-form-item label="Email" prop="email">
-          <el-input v-model="form.email" placeholer="Please input email" />
+          <el-input v-model="form.email" placeholder="Please input email" />
         </el-form-item>
         <el-form-item label="Phone" prop="phone">
-          <el-input v-model="form.phone" placeholer="Please input phone number" />
+          <el-input v-model="form.phone" placeholder="Please input phone number" />
         </el-form-item>
         <el-form-item label="Status">
           <el-radio-group v-model="form.status">
